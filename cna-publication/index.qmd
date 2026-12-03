@@ -67,17 +67,17 @@ Test the reporting role separately. The built-in `reporter` role also grants loc
 ## Prepare the source record and reserve a CVE ID
 
 1. Prepare the approved public material in a restricted workspace. Under **Advisories → New vulnerability advisory**, prepare the local source record in Vulniverse. Enter the public summary, affected versions, mitigation or fix, advisory links, and agreed credit. Review **Preview** and click **Validate**. Verify the CNA provider metadata and the container required by CVE Services. [Write and evaluate a vulnerability record](../vulnerability-record-quality/index.qmd) · [CVE Record Format](https://github.com/CVEProject/cve-schema)
-2. Assign the record its local identifier. The example uses a GCVE ID allocated by the same organisation through the [GNA workflow](../gna-publication/index.qmd#create-the-yearly-range-and-reserve-an-id). In this Vulniverse revision, the **CNA Publication** panel uses the GCVE identifier to find the saved source record. For a deployment using Vulnogram and a separate local identifier pattern, follow the [Vulnogram publication steps](https://www.vulnerability-lookup.org/documentation/cna.html#usage).
+2. Assign the record its local identifier. The example uses a GCVE ID allocated by the same organisation through the [GNA workflow](../gna-publication/index.qmd#create-the-yearly-range-and-reserve-an-id). The **CNA Publication** panel uses the GCVE identifier to find the saved source record. As of 7.2.0, Vulniverse is the supported vulnerability editor. [Vulnerability-Lookup 7.2.0 release notes](https://github.com/vulnerability-lookup/vulnerability-lookup/releases/tag/v7.2.0)
 
 ![Vulniverse previews the public record and confirms local validation.](screenshots/03-record-preview.png){fig-alt="Vulniverse Preview shows the fictional Example Console record, including the affected and fixed versions, and a validation success notice."}
 
 ::: {.callout-important}
 ## Save only when local exposure is authorised
 
-The **CNA Publication** panel requires a saved local record. On a public Vulnerability-Lookup instance, **Save** exposes that record through the local source even while the CVD case is private and the CVE is unpublished. If the case is embargoed, keep the content in the restricted workspace until the release window. When an ID must be obtained earlier, use an authorised reservation process or an access-controlled publication instance, and plan how that reservation will be tracked without obtaining a second ID.
+On 7.2.0, save an embargoed source record as **Private**. The **CNA Publication** panel requires a record saved in the local source, which happens when you save with **Public** selected. On a public instance that step exposes the record even while the case is private and the CVE is unpublished. If you need a CVE ID earlier, coordinate an authorised reservation or use an access-controlled publication instance, then track the existing reservation through release. [Stage a private vulnerability record](../advisory-and-follow-up/index.qmd#stage-a-private-vulnerability-record)
 :::
 
-3. Once the local record can be saved, open **CNA Publication → Create publication** and follow **Open full publication page**. You can return to the same publication through **Advisories → CNA Publications**. Its initial state is `LOCAL_ONLY`.
+3. Once the record can be saved to the local source, open **CNA Publication → Create publication** and follow **Open full publication page**. You can return through **Advisories → CNA Publications**. The initial state is `LOCAL_ONLY`.
 4. On the publication detail page, choose **Reserve CVE ID**. Confirm `RESERVED` and write the returned CVE ID in the case and release plan. The service attempts to mirror the ID into the local record's `cveMetadata.cveId`. If the publication is `RESERVED` but reports a local sync error, reconcile the local record against the existing upstream reservation.
 
 ![Create the CNA publication from the saved local record.](screenshots/04-create-publication.png){fig-alt="The Vulniverse CNA Publication panel shows the Create publication button for a saved GCVE record."}
@@ -96,7 +96,9 @@ The **CNA Publication** panel requires a saved local record. On a public Vulnera
 
 ![The public case links to its primary identifier.](screenshots/08-disclosed.png){fig-alt="Signed-out disclosure with Disclosed status and the local GCVE record as the case's primary link in the dual-publication example."}
 
-For corrections, edit and save the local record, then use **Update CVE** on the existing publication. Verify both destinations, including the GNA output if it is also published. For an ID that must be withdrawn under CVE policy, use **Reject CVE** with an approved reason and verify the upstream result. **Abort** updates the local workflow only. Use `/publications/audit` on your Vulnerability-Lookup instance to review attempts and handoffs.
+For corrections, edit and save the local record, then use **Update CVE** on the existing publication. Verify both destinations, including the GNA output if it is also published. For an ID that must be withdrawn under CVE policy, use **Reject CVE** with an approved reason and verify the upstream result. **Abort** updates the local workflow only. On 7.2.0, the **Admin → CNA** menu groups credentials, publications, and the publication audit. Use **Requested by** in the publication list to find an operator's requests, and use the audit pages to review attempts and handoffs.
+
+![The 7.2.0 Publications list can be filtered by the requesting account.](screenshots/publications-filter.png){fig-alt="The CNA Publications list is filtered to the coordinator account and shows one local-only GCVE record with no CVE ID reserved."}
 
 ![The publication audit tracks retries and later updates to the same publication.](screenshots/09-audit.png){fig-alt="CNA publication audit showing recorded CVE Services requests and state changes for the fictional CVE."}
 

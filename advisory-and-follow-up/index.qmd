@@ -1,5 +1,19 @@
 # Publish the advisory and follow up
 
+## Stage a private vulnerability record
+
+Vulnerability-Lookup 7.2.0 gives each record in Vulniverse two publication settings. **Draft**, **Interim**, and **Final** describe maturity. **Private** and **Public** control visibility. Above the editor, check both settings and read the text beside them before selecting **Save**. With the default settings, the first save publishes a **Public** **Draft**, even while the disclosure case is **Approved** and still private. [Vulnerability-Lookup 7.2.0 release notes](https://github.com/vulnerability-lookup/vulnerability-lookup/releases/tag/v7.2.0) · [Drafts and publication state](https://www.vulnerability-lookup.org/documentation/editor.html#drafts-and-publication-state)
+
+![Vulniverse 7.2.0 publication paths for a local GCVE record.](diagrams/record-publication.svg){fig-alt="Draft, Interim, Final, or unset maturity is independent of visibility. Saving as Private keeps the record unpublished. Saving as Public publishes it. Rejecting a private record that was never published leaves no public notice. Rejecting a published record leaves a public rejection notice and marks its publication state withdrawn when present."}
+
+When a record carries publication state, it records status and visibility alongside any stated maturity. The GCVE extension also defines the statuses `scheduled` and `superseded`, and the visibility `restricted`. The Vulniverse save controls offer **Private** and **Public**. For the case itself, see the [disclosure lifecycle](../intake-and-triage/index.qmd). [GCVE publication state extension](https://gcve.eu/bcp/extension/gcve-bcp-05-x-05/) · [Rejecting a record](https://www.vulnerability-lookup.org/documentation/editor.html#rejecting-a-record)
+
+1. For an embargoed record, select **Draft** and **Private**, leave **Announce the identifier** off, and save. The record stays outside public pages, APIs, search, feeds, and exports. **Announce the identifier**, where available, exposes the reservation while keeping the record content private.
+2. Reopen the record from **Private drafts** (`/vuln/drafts`). Its author and users with `vulnerability:view_private` for the record can find it there. Check the record against the release checklist. While signed out, verify that the vulnerability page shows no record and that the public record and reservation endpoints return no entry for the identifier.
+3. When local publication is authorised, select **Public**, choose the maturity the material supports, and select **Save**. Use **Final** for the completed record. Open **History** below the editor to verify the publication and the recorded maturity. Publishing the record and changing the case to **Disclosed** are separate actions.
+
+![Vulniverse 7.2.0 shows which settings will keep the fictional Example Portal record private on save.](screenshots/private-record-draft.png){fig-alt="The Vulniverse editor with Draft and Private selected and the private-save hint above the record."}
+
 ## Release together
 
 Review the [release checklist](../checklists/index.qmd) with the coordinator and publication operator. Prepare an advisory that identifies the affected product and versions, explains user impact, and tells readers how to obtain and verify a fix or apply a mitigation. If a fix is pending, state what users can do now and where to find updates. Include the public identifiers, relevant references, and the credit agreed with the reporter.
@@ -15,7 +29,7 @@ Verify the vendor, product, and repository when adding CPEs to the structured vu
 
 In a signed-out session, open the advisory, public record, and disclosure listing at `/disclosures/`. Check that the identifiers and version ranges agree, the update links work, and the public pages contain only approved details. If you distribute through a feed or API, verify the same record there. Give the reporter and participating teams the public links. [Feed syndication](https://www.vulnerability-lookup.org/documentation/feeds.html) · [API](https://www.vulnerability-lookup.org/documentation/api.html)
 
-![The signed-out disclosure links to the published vulnerability.](screenshots/public-disclosure.png){fig-alt="The public Example Portal case shows Disclosed, the linked GCVE identifier, and the approved description and update guidance."}
+![The signed-out disclosure in 7.2.0 links to the published vulnerability.](screenshots/public-disclosure.png){fig-alt="The public Example Portal case shows Disclosed, the linked GCVE identifier, and the approved description and update guidance."}
 
 ![The case appears in the public disclosure list after release.](screenshots/public-list.png){fig-alt="The signed-out Public vulnerability disclosures list contains the Example Portal case and its GCVE identifier."}
 
@@ -26,6 +40,10 @@ Follow the identifier link from the public disclosure to the vulnerability recor
 ## Keep the record current
 
 Assign someone to handle feedback and corrections. If the affected scope or fix changes, update the advisory and the published vulnerability record, record what changed and when, and notify the other publishers. Route substantive new evidence back through triage. Review the case afterward and turn any missed handoffs into specific changes to the team's process.
+
+To prepare a correction to a published record in 7.2.0, save the next version as **Private**. The previously released version remains public until you save the correction as **Public**. Review the history and verify the updated version while signed out. [Drafts and publication state](https://www.vulnerability-lookup.org/documentation/editor.html#drafts-and-publication-state)
+
+If the optional sighting story module is enabled, signed-in users can open **Sighting correlations → Generate the story** to assemble a dated timeline from collected sightings. Check each cited source before using the timeline in a correction, advisory, or catalogue entry. [Sighting story documentation](https://github.com/vulnerability-lookup/vulnerability-lookup/blob/v7.2.0/docs/sighting-story.md)
 
 Use **Insights** below **Admin → Disclosures** to review response and release times. The public **Insights** at `/disclosures/` shows aggregate counts across cases and statistics based on disclosed case content. The public figures refresh every ten minutes. Upcoming titles and private queue indicators remain in the admin view. [Monitor CVD activity](../monitor-cvd/index.qmd)
 

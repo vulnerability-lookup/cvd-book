@@ -1,6 +1,6 @@
 # Monitor CVD activity
 
-Use Vulnerability-Lookup's disclosure statistics to decide which cases need attention today and where the team could improve its process. With an account that has admin access, open **Admin → Disclosures** and scroll below the case table for figures across the instance. The public **Insights** section below the table at `/disclosures/` provides an aggregate view for reporters and other readers. The screenshots use fictional cases in a local Vulnerability-Lookup 7.1.0 development instance. [CVD Insights documentation](https://www.vulnerability-lookup.org/documentation/cvd.html#insights) · [Screenshot revision](https://github.com/vulnerability-lookup/vulnerability-lookup/commit/b4c82c13e40a3e2ee91436ff1c52c9bc7021b50d)
+Use Vulnerability-Lookup's disclosure statistics to decide which cases need attention today and where the team could improve its process. With an account that has admin access, open **Admin → Disclosures** and scroll below the case table for figures across the instance. The public **Insights** section below the table at `/disclosures/` provides an aggregate view for reporters and other readers. The screenshots use fictional cases in a local 7.1.0 development instance unless a caption specifies 7.2.0. [CVD Insights documentation](https://www.vulnerability-lookup.org/documentation/cvd.html#insights) · [7.1.0 screenshot revision](https://github.com/vulnerability-lookup/vulnerability-lookup/commit/b4c82c13e40a3e2ee91436ff1c52c9bc7021b50d)
 
 ## Run the daily queue review
 
@@ -8,7 +8,7 @@ Use Vulnerability-Lookup's disclosure statistics to decide which cases need atte
 
    ![The admin dashboard links to reports that need triage or a reply.](screenshots/dashboard-queue.png){fig-alt="The Vulnerability disclosures dashboard card shows one report to triage, two awaiting reply and a link to all disclosures."}
 
-2. In **Admin → Disclosures**, use the state chips, **Reply needed**, or search to narrow the table. **Reply needed** counts open cases where the latest discussion message came from the reporter. Open **Discussion** to respond. Review rows with no messages as part of intake too. The figures below the table are for **All disclosures**, even while the table is filtered.
+2. In **Admin → Disclosures**, use the state chips, **Reply needed**, or search to narrow the table. **Reply needed** counts open cases where the latest discussion message came from the reporter. Open **Discussion** to respond. Review rows with no messages as part of intake too. In 7.2.0, select **Disclosure date** to sort the queue by release time. The figures below the table are for **All disclosures**, even while the table is filtered.
 
 3. In **Insights**, review **Open cases**, **Reply needed**, and **Disclosure date reached**. The last count covers open cases at or past their planned time. Check **Disclosure dates in the next 90 days** for upcoming handoffs. Open a row's **Review** action to confirm the fix or mitigation, publication owner, identifier, and coordinated release time. If a date has passed, record what changed and agree the next action with the relevant parties. **Approved** cases stay private until someone explicitly marks them **Disclosed**. [Decide when to disclose](../investigation-and-coordination/index.qmd#decide-when-to-disclose) · [Release checklist](../checklists/index.qmd#at-release)
 
@@ -45,6 +45,10 @@ In the example, **Example Portal overdue review** is waiting for a reply and has
 ![Admin Insights shows report mix, frequent weaknesses and returning reporters.](screenshots/admin-report-mix.png){fig-alt="Three admin cards show product and service reports, reporter legal status and credit preferences, the leading CWEs and their coverage, and repeat reporter accounts."}
 
 At a regular team review, record the date, the measure, its sample size, and one action with an owner. For example, if time to **Vendor contacted** is rising, review a few stalled handoffs and update vendor contact routes. Use the next review to check whether the change helped. [BCP-02 best practices](https://gcve.eu/bcp/gcve-bcp-02/#best-practices)
+
+In 7.2.0, use the download icon in an **Insights** card header to export that card as CSV. The icon beside **Insights** exports the summary figures. The public downloads contain the figures shown publicly. Keep admin exports in a restricted workspace, especially **Disclosure dates in the next 90 days**, which includes case titles and UUIDs, and **Reporters**, which includes account names. [CSV figures and columns](https://www.vulnerability-lookup.org/documentation/cvd.html#downloading-the-figures)
+
+![The 7.2.0 admin queue and Insights offer date sorting and CSV downloads.](screenshots/queue-and-csv.png){fig-alt="The admin disclosure queue shows the Disclosure date column and download icons in the Insights summary and cards."}
 
 ## Check what the public can see
 

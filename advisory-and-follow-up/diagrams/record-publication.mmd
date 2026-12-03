@@ -1,0 +1,12 @@
+flowchart TD
+    accTitle: Vulnerability record publication states in Vulniverse
+    accDescr: Maturity can be Draft, Interim, Final, or unset. Save as Private to keep a record unpublished, or as Public to publish it. Saving a private copy as Public publishes it. Rejecting a record that was never published keeps it private. Rejecting a published GCVE record replaces it with a public rejection notice and marks its publication state withdrawn when present.
+    save["Save the record<br/>Maturity: Draft, Interim,<br/>Final, or unset"]
+    save -->|Private| private["Private record<br/>not-published"]
+    save -->|Public| public["Public record<br/>published"]
+    private -->|Save as Public| public
+    private -->|Reject| privateRejected["Rejected before publication<br/>No public notice"]
+    public -->|Reject| publicRejected["Public rejection notice<br/>withdrawn"]
+    class save accent
+    class private,privateRejected,publicRejected muted
+    class public success

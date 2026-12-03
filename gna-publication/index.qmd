@@ -72,17 +72,17 @@ Use **Browse / pick reserved ID** to reopen an allocation by identifier, year, o
 
 ## Prepare, validate, and publish the record
 
-Prepare the text in the restricted workspace while the case is embargoed. In Vulniverse, select the reserved ID, then enter the public title and description in **Summary**, the version ranges in **Affected products**, the fix and mitigations in **Guidance**, and the advisory URL in **References**. Add approved credit under **Credits and timeline** and use the **GCVE extension** for record relationships where applicable. Check **Preview** against the release checklist, then click **Validate** to check the record format. [Write and evaluate a vulnerability record](../vulnerability-record-quality/index.qmd) · [GCVE vulnerability format](https://gcve.eu/bcp/gcve-bcp-05/)
+In Vulniverse, select the reserved ID, then enter the public title and description in **Summary**, the version ranges in **Affected products**, the fix and mitigations in **Guidance**, and the advisory URL in **References**. Add approved credit under **Credits and timeline** and use the **GCVE extension** for record relationships where applicable. Check **Preview** against the release checklist, then click **Validate** to check the record format. [Write and evaluate a vulnerability record](../vulnerability-record-quality/index.qmd) · [GCVE vulnerability format](https://gcve.eu/bcp/gcve-bcp-05/)
 
 ![In Vulniverse, review the approved record and validate it before saving.](screenshots/06-editor.png){fig-alt="Vulniverse editor showing the Example Widget public advisory and its record validation controls."}
 
 ::: {.callout-important}
-## Save at the agreed release time
+## Check visibility before saving
 
-On this Vulnerability-Lookup revision, **Save** publishes a new GCVE record on the local source. The **Draft** badge indicates an unsaved record in the editor. **Preview** can show the proposed record state as **Published** before that save. The disclosure case's **Approved** state controls only the case page. Use the signed-out API to verify whether the record is public.
+On 7.2.0, use **Private** to save an embargoed record. The default **Public** setting publishes a new record on the local source, including when its maturity is **Draft**. On the 7.1.0 development revision shown in older screenshots, keep the draft in your restricted workspace until local publication is authorised. [Stage a private vulnerability record](../advisory-and-follow-up/index.qmd#stage-a-private-vulnerability-record)
 :::
 
-At release time, save the record and open its public page. Publish the user-facing advisory through the agreed channel and verify the links in both directions. In the case's **Review** form, enter the published GCVE ID under **Vulnerability ID**, verify which report fields will be visible, and set **State** to **Disclosed**. Independently record the time each publication step succeeded. [Advisory and follow-up](../advisory-and-follow-up/index.qmd)
+At release time, select **Public**, choose the agreed maturity, save the record, and open its public page. Publish the user-facing advisory through the agreed channel and verify the links in both directions. In the case's **Review** form, enter the published GCVE ID under **Vulnerability ID**, verify which report fields will be visible, and set **State** to **Disclosed**. Record when each publication step succeeded. [Advisory and follow-up](../advisory-and-follow-up/index.qmd)
 
 ![The signed-out vulnerability page shows the GCVE identifier, version ranges, and advisory reference.](screenshots/07-record.png){fig-alt="Public Vulnerability-Lookup page for the fictional GCVE with expanded References and Impacted products sections."}
 

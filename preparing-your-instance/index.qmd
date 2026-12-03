@@ -25,4 +25,8 @@ Check that an unrelated account cannot read the case. If you assign a manager to
 
 Use a [minimal publication deployment](https://www.vulnerability-lookup.org/documentation/minimal-publication.html) when the instance's main job is to publish records. Set up [CNA publication](../cna-publication/index.qmd) for CVE Services or [GNA publication](../gna-publication/index.qmd) for the allocated GCVE namespace. If another organization assigns the identifier, agree in advance who will reserve it, publish the record, and communicate any corrections.
 
+When upgrading to 7.2.0, `poetry run update` applies the required database migrations and installs the Vulniverse assets when npm is available. If you upgrade manually, run `poetry run flask --app website.app db upgrade` to apply the migrations, including the schema for private records. If the vulnerability editor is enabled, also run `npm ci --omit=dev` to install its assets. [Upgrade notes](https://github.com/vulnerability-lookup/vulnerability-lookup/releases/tag/v7.2.0)
+
+For a staging or embargo workflow, set `drafts.visibility` to `private` in `config/vulniverse.json` and verify the selection before saving. [Drafts and publication state](https://www.vulnerability-lookup.org/documentation/editor.html#drafts-and-publication-state)
+
 **BCP-02** · [Preparing for Vulnerability Handling](https://gcve.eu/bcp/gcve-bcp-02/#preparing-for-vulnerability-handling)
