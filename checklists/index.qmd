@@ -7,10 +7,11 @@
 - The maintainer has confirmed affected versions, mitigations, and fix availability. Any gaps are documented for the release decision.
 - Participating teams have the release time and time zone, identifier owner, and advisory owner. The date in **Review** reflects that plan.
 - The public draft has been reviewed for sensitive case data, including reporter details and internal references.
+- If you saved the record in Vulniverse before release, verify that it is **Private** and that its identifier is hidden unless the release plan calls for a reservation announcement. Check signed out.
 
 ## At release
 
-- Publish the vulnerability record through the agreed channel and confirm the public identifier.
+- Publish the vulnerability record through the agreed channel and confirm the public identifier. In Vulniverse, choose **Public** and the agreed maturity before saving.
 - Publish the advisory with version-specific guidance and verify that the update or mitigation instructions are reachable.
 - Add the identifier in **Review → Vulnerability ID**, select **Disclosed**, and save at the agreed time.
 - Verify the public pages and configured distribution channels while signed out. Send links to the reporter and participating teams.

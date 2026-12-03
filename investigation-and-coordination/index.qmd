@@ -19,6 +19,8 @@ In **Review**, set **Disclosure date** to the agreed target. The initial value i
 
 Set **State** to **Approved** and select **Save review** when the case is ready for the release handoff. The case stays private even after its target date passes. Coordinate the explicit transition to **Disclosed** with the advisory and public vulnerability record. [CVD lifecycle](https://www.vulnerability-lookup.org/documentation/cvd.html#lifecycle)
 
+In 7.2.0, check the vulnerability record's visibility separately. During coordination, use **Private** in Vulniverse to stage the record. A **Public** record becomes visible on save even when the case is still **Approved**. [Stage a private vulnerability record](../advisory-and-follow-up/index.qmd#stage-a-private-vulnerability-record)
+
 ![Review records the planned date, approval, and a manager-only link to the vendor's case.](screenshots/approve.png){fig-alt="The administrator's Review form shows Approved, the planned disclosure date, and the example vendor ticket in the internal External reference field."}
 
 Use **Insights** below **Admin → Disclosures** to spot approaching dates, dates already reached, and replies still owed. Review median time to first response and to publication to identify delays in the team's process. The timeline metrics depend on the review history recorded for each case. [Monitor the response queue and release calendar](../monitor-cvd/index.qmd#run-the-daily-queue-review)
