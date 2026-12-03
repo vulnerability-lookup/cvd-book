@@ -1,13 +1,14 @@
 flowchart TD
-    accTitle: Vulnerability-Lookup disclosure lifecycle
-    accDescr: A reporter submits a private case. The team reviews it, can ask for an update and resume review, reject or close it, or contact the vendor and approve it. The team publishes the record and explicitly sets the case to Disclosed at release.
-    submit["Reporter submits a private case"] --> reported["Reported"]
+    accTitle: All eight Vulnerability-Lookup disclosure case states
+    accDescr: A new submission is Reported. The team moves it Under review and may loop through Waiting for reporter. A case may end as Rejected or Closed without publication. A typical release passes through Vendor contacted and Approved. Saving the review as Disclosed makes the case public.
+    reported["Reported<br/>New submission"]
     reported --> review["Under review"]
-    review <-->|Request and receive details| wait["Waiting for reporter"]
-    review --> stop["Rejected or Closed"]
+    review --> rejected["Rejected<br/>Invalid, duplicate,<br/>or out of scope"]
     review --> vendor["Vendor contacted"]
+    review <-->|More details| waiting["Waiting for reporter"]
+    review --> closed["Closed<br/>Ended without publication"]
     vendor --> approved["Approved"]
-    approved -->|Publish record and save review| released["Disclosed"]
-    class wait,stop muted
+    approved -->|Save review| released["Disclosed<br/>Case becomes public"]
+    class waiting,rejected,closed muted
     class approved accent
     class released success

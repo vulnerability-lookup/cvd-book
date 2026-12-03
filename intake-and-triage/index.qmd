@@ -2,7 +2,9 @@
 
 This walkthrough follows a fictional report about Example Portal from intake to [public disclosure](../advisory-and-follow-up/index.qmd). The intake and triage screenshots use a local 7.1.0 development instance unless a caption specifies 7.2.0. [Vulnerability-Lookup revision b4c82c1](https://github.com/vulnerability-lookup/vulnerability-lookup/commit/b4c82c13e40a3e2ee91436ff1c52c9bc7021b50d)
 
-![A report stays private during coordination and becomes public at the explicit release step.](diagrams/lifecycle.svg){width="75%" fig-alt="A new report is Reported, then goes Under review. The team can ask the reporter for information and return to review, end the case as Rejected or Closed, or contact the vendor and approve the case. The final Disclosed state follows publication of the vulnerability record and release approval."}
+![All eight disclosure case states and common coordination paths.](diagrams/lifecycle.svg){fig-alt="A new submission is Reported. From Under review, the team can loop through Waiting for reporter, end the case as Rejected or Closed, or proceed through Vendor contacted and Approved. Saving the review as Disclosed makes the case public."}
+
+A case stays private until an authorised user saves it as **Disclosed**. Coordinate that step with the separate [vulnerability record publication workflow](../advisory-and-follow-up/index.qmd#stage-a-private-vulnerability-record).
 
 ## Submit and follow a report
 
