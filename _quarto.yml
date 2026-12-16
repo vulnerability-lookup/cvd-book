@@ -37,6 +37,7 @@ book:
         - preparing-your-instance/index.qmd
     - part: "Handling a Disclosure"
       chapters:
+        - reporter-guide/index.qmd
         - intake-and-triage/index.qmd
         - investigation-and-coordination/index.qmd
     - part: "Publishing and Follow-up"

@@ -8,6 +8,10 @@
 
 ![A configured disclosure policy appears at the top of the report form.](screenshots/policy-intake.png){fig-alt="Vulnerability-Lookup's Create a vulnerability disclosure page displays the Example Security Policy banner."}
 
+### Publish instructions for reporters
+
+Link to the [Reporter and finder guide](../reporter-guide/index.qmd) from your policy or adapt it for your instance. Give reporters the full form URL, sign-in or registration instructions, a private alternative if they cannot use the form, and the expected acknowledgement time. Explain who can see account details, how to request anonymity, and how to transfer sensitive evidence. If you offer an onion service, publish its verified address alongside the policy.
+
 ### Rehearse notifications and access
 
 Submit a fictional report and use separate reporter, manager, and administrator accounts to check access. Confirm time-sensitive notifications arrive at the mailbox that is responsible for the next action. [CVD e-mail events](https://www.vulnerability-lookup.org/documentation/cvd.html#e-mails-at-a-glance)

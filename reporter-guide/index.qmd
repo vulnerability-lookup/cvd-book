@@ -1,0 +1,148 @@
+# Reporter and finder guide
+
+If you found a possible vulnerability, follow this fictional Example Portal case to [submit a private report](#submit-a-report) or [return to an existing case](#follow-your-case).
+
+The screenshots show [Vulnerability-Lookup 7.2.0](https://github.com/vulnerability-lookup/vulnerability-lookup/releases/tag/v7.2.0) with accounts and coordinated vulnerability disclosure (CVD) enabled. We rendered the form and case templates locally with sample data. [Product documentation for reporters](https://www.vulnerability-lookup.org/documentation/cvd.html#for-reporters)
+
+## Choose a private channel
+
+Look for the vendor’s disclosure policy or the project’s `SECURITY.md`. The vendor’s website may list a contact in `/.well-known/security.txt`. Check which products and versions the team covers, what it authorises, and when to expect a reply. Follow any applicable bug bounty rules. If the policy points to a Vulnerability-Lookup instance, use that specific site. A public comment or issue could expose the report before users can protect themselves.
+
+Stay within your authorisation. If you encounter someone else’s data, stop and tell the team privately. Avoid collecting more data to prove impact. If you already have evidence of ongoing harm, flag it immediately through the policy’s urgent contact and give the observation time and time zone.
+
+[BCP-02 · Roles and responsibilities](https://gcve.eu/bcp/gcve-bcp-02/#roles-and-responsibilities)
+
+## Decide how to identify yourself
+
+Before creating an account, check the operator’s policy. A private case is linked to your account. The operator may also retain connection logs.
+
+- **During coordination**, state in **Confidential details** who may receive your identity and contact details. If you need assurances first, ask the operator privately before submitting.
+- **For public credit**, enter your chosen name or nickname in **Credits**. For no credit, select **Remain Anonymous**. Confirm that your choice covers the advisory and any CVE or GCVE record.
+- **For network privacy**, check how the operator handles IP addresses. The credit checkbox has no effect on connection logs.
+
+Here is one way to request anonymity in **Confidential details**.
+
+> Please keep my identity and contact details private during coordination and publication. You may share the technical summary with the maintainer. Please contact me through this case before sharing anything else.
+
+### How CIRCL handles anonymity
+
+[CIRCL’s disclosure policy](https://www.circl.lu/pub/coordinated-vulnerability-disclosure/) asks you to request anonymity explicitly, even if you use Tor. CIRCL logs the IP address it sees. To keep your source IP private, CIRCL recommends using Tor Browser and its [official onion service](https://www.circl.lu/blog/vulnerability-lookup-onion-service/) from account creation through follow-up. Get the current address from that announcement. CIRCL still requires an e-mail address for the account.
+
+Review your e-mail address, username, screenshots, links and file metadata for identifying details. Other operators may have different registration, logging and sharing policies.
+
+## What makes a good report?
+
+A good report helps a reviewer decide **who should investigate, what they can verify and how urgently users need protection**. [GCVE BCP-02 on receiving and handling reports](https://gcve.eu/bcp/gcve-bcp-02/#receiving-and-handling-vulnerability-reports) explains how teams make those decisions. Use the questions below to prepare your report. If someone may be at risk now, send the facts you have promptly and follow up in the same case.
+
+### What can the reviewer verify?
+
+- **Which product or service?** Name the vendor, product, component and version or build. For a hosted service with no visible version, give the service name and observation time with time zone. Mention relevant settings, the user role and whether this was a test or production environment.
+- **What happened?** Describe the shortest sequence of events you observed within your authorisation. Explain what you expected and why, citing a permission rule or documentation where possible. Record the actual result and whether it occurred once or repeatedly.
+- **What supports the claim?** Quote the relevant redacted message or log entry and explain what it shows. A timestamp and a private reference can help the team match it to their own records. Keep unrelated logs and personal data out of the report.
+- **Who could be harmed?** Identify whose information or access was affected and what changed for them. Separate the consequence you observed from plausible further harm. Flag any evidence of real-world misuse, when you saw it and how you know. A lab observation alone does not establish misuse.
+
+### Compare two reports about Example Portal
+
+> Critical data leak. All versions expose private workspaces.
+
+This leaves the reviewer guessing who saw what and why the claim covers every version. Here is a more useful private update once the finder has the version details.
+
+> On 20 November 2026 at 10:00 UTC, I signed in as a guest on our Example Portal training instance. The workspace list showed “Orchid” (archived) alongside “Maple” (active). Our policy says guests should see only active workspace names. An archived name could reveal a private project. I did not open either workspace, so access to the contents is unknown.
+>
+> I saw the archived name on 2.3.0 and 2.3.2. I did not check 2.3.1. On 2.3.3 I saw only “Maple”. I have no evidence of misuse outside the lab. Please reply in this case and quote LAB-PORTAL-41.
+
+The team can now review the guest visibility rule, check the gap at 2.3.1 and assess the exposure of project names. One observation on 2.3.3 does not establish that every configuration is fixed.
+
+### If the evidence is incomplete
+
+If you saw the problem only once, say so. Give the time and conditions you remember. If you stopped to protect someone’s privacy, tell the team where you stopped. You can leave the root cause, severity score and full version range open.
+
+If a tool raised the alert, distinguish its output from your own observations. Explain which claims you checked and which remain uncertain. If you have already reported the issue, add new evidence to that case and mention related vendor references. Stay available for clarification. [BCP-02 Appendix B on automated reports and duplicates](https://gcve.eu/bcp/gcve-bcp-02/#open-source-sustainability-and-emerging-reporting-workloads)
+
+### What needs immediate attention?
+
+If you know of an incident, lead with the affected service, what users are experiencing and when you first became aware of it. Give the source of the information and distinguish a first-hand observation from a third-party report. [BCP-02 Appendix A](https://gcve.eu/bcp/gcve-bcp-02/#relationship-to-coordinated-vulnerability-disclosure) explains why that timing helps the manufacturer assess its obligations.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+## Submit a report
+
+### Open the form
+
+Sign in on the instance named in the policy. Choose **Advisories → New vulnerability disclosure** or open `/disclosure/new/` on that site. If you cannot register or access the form, use the policy’s alternative private contact.
+
+Read the policy linked on the form, if present. In **Your legal status**, choose yourself or the organisation you are authorised to represent. In **Title**, name the product and the observed effect. Keep a draft in a secure place. The 7.2.0 form expires after two hours, and **Submit** sends even a short draft to the team.
+
+![The reporter chooses an individual account and gives the report a descriptive title.](screenshots/start.png){fig-alt="Create a vulnerability disclosure shows the policy, a two-hour expiry warning, Your legal status set to example-reporter (natural person), and a title about archived workspace names visible to guests."}
+
+### Separate the summary from private evidence
+
+Write **Description** so the team can publish it later. Replace the prompts with what you know about the finding, its impact, any confirmed fix or workaround, and safe public references. Say where you are uncertain.
+
+> Guest users can see the names of archived workspaces in Example Portal. The affected versions are still being confirmed.
+
+Put [supporting evidence](#what-makes-a-good-report) in **Confidential details**. This stays private after publication. Remove credentials and identifying data. Ask how to transfer sensitive files securely.
+
+Copy these prompts into a private draft. Mark any gaps.
+
+```default
+Product or service, component, version and environment:
+User role, settings, date, time and time zone:
+What happened, what I expected and why:
+Actual result and supporting evidence (redacted):
+Impact on users, possible further harm and unknowns:
+Evidence of misuse, source and time, if known:
+Earlier reports, vendor contacts and disclosure deadline (time zone):
+How to reach me, what may be shared and with whom:
+```
+
+The reporter starts with a short note and adds versions later in **Discussion**.
+
+> Reference LAB-PORTAL-41. In our isolated training workspace, a guest saw a fictional archived name in the list. We expected only active names. We did not open any workspace. Please keep my identity private during coordination and publication.
+
+### Check the scope and send
+
+1. For installed software, enter the vendor and product in **Affected Products**, for example `example:portal`. Include known versions in the report. Selecting **Online Service** clears and disables the product field. Describe the affected service without exposing private tenant information.
+2. Enter a **Vulnerability ID** only if one is already assigned. Leave **Related CWEs** and **Related CAPECs** blank if you are unsure of the classifications.
+3. Review **Credits** or select **Remain Anonymous**, which clears the credit field. Check the title, description and product fields for identifying or sensitive details. Select **Submit** once.
+
+![The reporter enters the product and opts out of public credit before submitting.](screenshots/scope.png){fig-alt="Affected Products contains example:portal. Online Service is unchecked, Remain Anonymous is checked, and Credits is disabled above Submit."}
+
+## Follow your case
+
+Save the private case link from the success message. To return, sign in with the same account and select **Vulnerability disclosures** from the account menu or **Your disclosures** from your profile. Search by title and open the case. If submission timed out, check this list before retrying to avoid a duplicate.
+
+You can sort by creation, update or disclosure date. The countdown gives the planned release date. Only the **Disclosed** state confirms publication.
+
+![The reporter’s list includes an approved case with 13 days left before its planned release.](../intake-and-triage/screenshots/my-disclosures.png){fig-alt="The reporter’s account lists three cases sorted by disclosure date. The Approved Example Portal row shows an identifier without a public link."}
+
+### Check that the team received your report
+
+Open **Overview** and check for **Reported**. This confirms that the platform saved your report. A coordinator will still need to review it.
+
+![The reporter checks the saved summary and private note in Overview.](screenshots/overview.png){fig-alt="The Example Portal case is Reported. A banner says it is private. The Description and Confidential details appear on separate cards, with the latter marked Never published."}
+
+### If the team does not reply
+
+Follow up privately with the case reference after the policy’s response window. [BCP-02 suggests 24–48 hours for acknowledgement](https://gcve.eu/bcp/gcve-bcp-02/#receiving-and-handling-vulnerability-reports). A fix can take longer. Keep a dated record of contact attempts. If the maintainer remains unreachable, ask a [trusted coordinator or CSIRT](https://gcve.eu/bcp/gcve-bcp-02/#when-upstream-is-unresponsive-discontinued-or-abandoned) for help. Share only the information needed to arrange coordination.
+
+### Answer a question or correct the report
+
+Open **Discussion** to read messages and changes to the state or date. Type your answer in **Reply** and select **Post message**. This notifies the team by e-mail. Check the case even if a notification fails to arrive.
+
+Use **Edit report** while the state is **Reported** or **Waiting for reporter**. Save the changes and tell the team what you clarified. The history lists the fields you changed. In other states, send corrections through **Discussion**. If the report itself needs editing, ask the coordinator to return it to **Waiting for reporter**.
+
+In the example, the reporter saw the issue in 2.3.0 and 2.3.2. They left 2.3.1 unconfirmed. That distinction helps the maintainer check the gap before publishing a version range.
+
+![The team asks about versions. The reporter identifies the gap in the evidence for 2.3.1.](screenshots/discussion.png){fig-alt="Waiting for reporter pauses the review. The Discussion shows the coordinator’s question, the reporter’s reply about versions 2.3.0, 2.3.2 and 2.3.3, the Edit report tab and the Post message button."}
+
+### Agree on the next step
+
+- **Under review** or **Vendor contacted**. Ask when to expect an update. Agree who may receive the report, what they may share, and a release date, time and time zone. Give the maintainer time to respond before publishing. If more vendors join or a fix slips, confirm any change to the agreement in the case.
+- **Rejected** or **Closed**. Read the explanation. Ask for the appropriate contact for an out-of-scope report, the status of a duplicate, or what new evidence would justify another review.
+- **Approved**. The case is still private, even if the displayed date passes. Confirm the release plan and your credit preferences before making a public statement.
+- **Disclosed**. Check the public entry under `/disclosures/`. If your case list shows a linked vulnerability ID, follow it to the advisory. Verify the affected versions, mitigation and credit. Report errors privately and keep confidential evidence out of any public write-up.
+
+**BCP-02** · [Communication with reporters](https://gcve.eu/bcp/gcve-bcp-02/#communicating-with-submitters-and-users) · [Coordinated disclosure](https://gcve.eu/bcp/gcve-bcp-02/#coordinated-vulnerability-disclosure) · [Sharing and disclosure timelines](https://gcve.eu/bcp/gcve-bcp-02/#respecting-the-original-reporter-and-the-disclosure-timeline)

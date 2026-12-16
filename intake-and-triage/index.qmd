@@ -8,6 +8,8 @@ A case stays private until an authorised user saves it as **Disclosed**. Coordin
 
 ## Submit and follow a report
 
+For instructions to share with finders, including how to request anonymity and respond to questions, see the [Reporter and finder guide](../reporter-guide/index.qmd). Use the steps below to rehearse intake with a reporter account.
+
 1. Sign in and open `/disclosure/new/`. Review the disclosure policy and choose whether you are reporting as an individual or on behalf of an organisation.
 2. Enter a **Title** and a **Description** with the affected product or service, known impact, and any available mitigation. Draft the description for eventual publication. Keep sensitive material such as private evidence and identifying data in **Confidential details** or in the team's restricted case system.
 
