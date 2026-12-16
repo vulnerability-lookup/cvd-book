@@ -8,6 +8,8 @@
 
 [![The homepage diagram mapping the GCVE BCP-02 lifecycle to Vulnerability-Lookup and showing the CNA and GNA publication routes](assets/readme/disclosure-lifecycle.png)](https://vulnerability-lookup.github.io/cvd-book/#the-disclosure-lifecycle)
 
+[Reporter and finder guide](reporter-guide/index.qmd) covers private submission, anonymity, and follow-up. Operators can [adapt it for their instance](preparing-your-instance/index.qmd#publish-instructions-for-reporters).
+
 ## Build and preview
 
 Install the [Quarto CLI](https://quarto.org/docs/get-started/). The publishing workflow uses Quarto 1.11.9, which includes the Typst compiler for the PDF export. Run these commands from the repository root.
